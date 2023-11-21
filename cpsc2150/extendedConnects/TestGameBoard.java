@@ -222,7 +222,101 @@ public class TestGameBoard {
     
         assertTrue(board.isPlayerAtPos(new BoardPosition(0, 1), 'O'));
     }
+    /*****TEST DROPTOKEN*****/
+    @Test
+    public void test_dropToken_leftMost(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
 
+        boardArray[0][0] = 'X';
+
+        IGameBoard board = gameBoard(4,4,3);
+        board.placeToken('X',0);
+        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+    }
+
+    @Test
+    public void test_dropToken_rightMost(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        boardArray[0][3] = 'X';
+
+        IGameBoard board = gameBoard(4,4,3);
+        board.dropToken('X',3);
+        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+    }
+    
+    @Test
+    public void test_dropToken_allX(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                boardArray[i][j] = 'X';
+            }
+        }
+
+        IGameBoard board = gameBoard(4,4,3);
+         int rows = 0;
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++){
+                board.dropToken('X', i);
+            }
+        }
+        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+    }
+    @Test
+    public void test_dropToken_2Players(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        boardArray[0][0] = 'X';
+        boardArray[0][1] = 'O';
+
+        IGameBoard board = gameBoard(4,4,3);
+        board.dropToken('X',0);
+        board.dropToken('O',1);
+        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+    }
+
+    @Test
+    public void test_dropToken_randChar(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        boardArray[0][0] = 'H';
+        boardArray[0][1] = 'R';
+        boardArray[0][2] = 'T';
+        boardArray[0][0] = 'T';
+
+        IGameBoard board = gameBoard(4,4,3);
+        board.dropToken('H',0);
+        board.dropToken('R',1);
+        board.dropToken('T',2);
+        board.dropToken('T',0);
+        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+    }
 
 
 }
