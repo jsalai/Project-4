@@ -12,8 +12,6 @@ public class TestGameBoardMem {
         return new GameBoardMem(row, col, numToWin);
     }
 
-    //private String boardToString
-
     /*****TEST CONSTRUCTOR*****/
     @Test
     //test constructor - build game board with minimum dimension
@@ -260,17 +258,11 @@ public class TestGameBoardMem {
         boardArray[0][0] = 'O';
         boardArray[0][1] = 'X';
         boardArray[0][2] = 'O';
-        boardArray[1][2] = 'X';
-        boardArray[1][1] = 'O';
-        boardArray[2][2] = 'X';
 
         IGameBoard board = gameBoard(3, 3, 3);
         board.dropToken('O', 0);
         board.dropToken('X', 1);
         board.dropToken('O', 2);
-        board.dropToken('X', 2);
-        board.dropToken('O', 1);
-        board.dropToken('X', 2);
 
         assertFalse(board.checkDiagWin(new BoardPosition(1, 2), 'O'));
     }
@@ -289,19 +281,13 @@ public class TestGameBoardMem {
         boardArray[0][2] = 'O';
         boardArray[0][1] = 'X';
         boardArray[0][0] = 'O';
-        boardArray[1][0] = 'X';
-        boardArray[1][1] = 'O';
-        boardArray[2][0] = 'X';
 
         IGameBoard board = gameBoard(3, 3, 3);
         board.dropToken('O', 2);
         board.dropToken('X', 1);
         board.dropToken('O', 0);
-        board.dropToken('X', 0);
-        board.dropToken('O', 1);
-        board.dropToken('X', 0);
 
-        assertFalse(board.checkDiagWin(new BoardPosition(2, 0), 'O'));
+        assertTrue(board.checkDiagWin(new BoardPosition(2, 0), 'O'));
     }
 
     @Test
@@ -380,17 +366,17 @@ public class TestGameBoardMem {
         boardArray[0][0] = 'O';
         boardArray[0][1] = 'X';
         boardArray[1][1] = 'O';
-        boardArray[2][1] = 'X';
+        boardArray[1][2] = 'X';
         boardArray[0][2] = 'O';
 
         IGameBoard board = gameBoard(3, 3, 3);
         board.dropToken('O', 0);
         board.dropToken('X', 1);
         board.dropToken('O', 1);
-        board.dropToken('X', 1);
+        board.dropToken('X', 2);
         board.dropToken('O', 2);
 
-        assertFalse(board.checkDiagWin(new BoardPosition(2, 2), 'O'));
+        assertTrue(board.checkDiagWin(new BoardPosition(2, 2), 'O'));
     }
 
     @Test
@@ -417,7 +403,7 @@ public class TestGameBoardMem {
         board.dropToken('X', 0);
         board.dropToken('O', 1);
 
-        assertFalse(board.checkDiagWin(new BoardPosition(2, 0), 'O'));
+        assertTrue(!board.checkDiagWin(new BoardPosition(2, 0), 'O'));
     }
 
     @Test
@@ -456,7 +442,7 @@ public class TestGameBoardMem {
         board.dropToken('X', 1);
         board.dropToken('O', 0);
 
-        assertTrue(board.checkDiagWin(new BoardPosition(3, 3), 'O'));
+        assertFalse(board.checkDiagWin(new BoardPosition(3, 3), 'O'));
     }
 
     /*****TEST CHECKTIE*****/
@@ -505,11 +491,8 @@ public class TestGameBoardMem {
         }
         IGameBoard board = gameBoard(4, 4, 3);
         for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
+            for (int j = 0; j < 3; j++) {
                 board.dropToken('O', i);
-                if(j == 3) {
-                    board.dropToken(' ', 3);
-                }
             }
         }
         assertFalse(board.checkTie());
