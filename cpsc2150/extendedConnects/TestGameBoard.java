@@ -134,10 +134,92 @@ public class TestGameBoard {
         assertFalse(board.checkHorizWin(new BoardPosition(0, 2), 'O'));
     }
     
+    /*****TEST WHATSATPOS*****/
+    @Test
+    public void test_whatsAtPos_empty(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for(int i = 0; i < 4; i++){
+            for(int j = 0; j < 4; j++){
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        IGameBoard board = gameBoard(4, 4, 3);
+
+        assertEquals(' ', board.whatsAtPos(new BoardPosition(0, 0)));
+       
+    }
+
+    @Test
+    public void test_whatsAtPos_playerX(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for(int i = 0; i < 4; i++){
+            for(int j = 0; j < 4; j++){
+                boardArray[i][j] = ' ';
+            }
+        }
+        
+        IGameBoard board = gameBoard(4, 4, 3);
+        board.placeToken('X',0);
+        assertEquals('X', board.whatsAtPos(new BoardPosition(0, 0)));
+       
+    }
+     @Test
+    public void test_whatsAtPos_noPlayer(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for(int i = 0; i < 4; i++){
+            for(int j = 0; j < 4; j++){
+                boardArray[i][j] = ' ';
+            }
+        }
+        
+        IGameBoard board = gameBoard(4, 4, 3);
+        board.placeToken('X',0);
+        assertEquals(' ', board.whatsAtPos(new BoardPosition(0, 1)));
+       
+    }
+
+     @Test
+    public void test_whatsAtPos_playerB(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for(int i = 0; i < 4; i++){
+            for(int j = 0; j < 4; j++){
+                boardArray[i][j] = ' ';
+            }
+        }
+        
+        IGameBoard board = gameBoard(4, 4, 3);
+        board.placeToken('B',0);
+        assertEquals('B', board.whatsAtPos(new BoardPosition(0, 0)));
+       
+    }
+
+     @Test
+    public void test_whatsAtPos_plyerO(){
+        char[][] boardArray;
+        boardArray = new char[4][4];
+        for(int i = 0; i < 4; i++){
+            for(int j = 0; j < 4; j++){
+                boardArray[i][j] = ' ';
+            }
+        }
+        
+        IGameBoard board = gameBoard(4, 4, 3);
+        board.placeToken('X',0);
+        board.placeToken('O),2);
+        assertEquals('O', board.whatsAtPos(new BoardPosition(0, 2)));
+       
+    }
+    
+    
     /*****TEST ISPLAYERATPOS*****/
     @Test
     //tests for a char in an empty board
-    public void test_IsPlayerAtPos_empty(){
+    public void test_isPlayerAtPos_empty(){
         char[][] boardArray;
         boardArray = new char[4][4];
         for(int i = 0; i < 4; i++){
@@ -153,7 +235,7 @@ public class TestGameBoard {
 
     @Test
     //tests for a char that is in the board at the position chosen
-    public void test_IsPlayerAtPos_PlayerX(){
+    public void test_isPlayerAtPos_playerX(){
         char[][] boardArray;
         boardArray = new char[4][4];
         for(int i = 0; i < 4; i++){
@@ -171,7 +253,7 @@ public class TestGameBoard {
 
      @Test
     //tests for a char that not X or O but is in the board at the position chosen
-    public void test_IsPlayerAtPos_PlayerM(){
+    public void test_isPlayerAtPos_playerM(){
         char[][] boardArray;
         boardArray = new char[4][4];
         for(int i = 0; i < 4; i++){
@@ -189,7 +271,7 @@ public class TestGameBoard {
 
     @Test
     //tests for a char that is in the board but is at a different than the position chosen
-    public void test_IsPlayerAtPos_wrongCell(){
+    public void test_isPlayerAtPos_wrongCell(){
         char[][] boardArray;
         boardArray = new char[4][4];
         for(int i = 0; i < 4; i++){
@@ -206,7 +288,7 @@ public class TestGameBoard {
     }
      @Test
     //tests for a char that is in the board at the position chosen
-    public void test_IsPlayerAtPos_2Player(){
+    public void test_isPlayerAtPos_2Player(){
         char[][] boardArray;
         boardArray = new char[4][4];
         for(int i = 0; i < 4; i++){
