@@ -104,10 +104,10 @@ public class TestGameBoard {
         assertTrue(board.checkIfFree(2));
     }
 
-    /*****TEST HORIZWIN*****/
+    /*****TEST CHECKHORIZWIN*****/
     @Test
     //test horizWin when there is horizontal win
-    public void test_horizWin_win() {
+    public void test_checkHorizWin_win() {
         char [][] boardArray = new char [4][4];
         for(int i = 0; i < 4; i++) {
             for(int j = 0; j < 4; j++) {
@@ -123,7 +123,7 @@ public class TestGameBoard {
 
     @Test
     //test horizWin when there is no horizontal win
-    public void test_horizWin_no_win() {
+    public void test_checkHorizWin_no_win() {
         char [][] boardArray = new char [4][4];
         for(int i = 0; i < 4; i++) {
             for(int j = 0; j < 4; j++) {
@@ -133,7 +133,105 @@ public class TestGameBoard {
         IGameBoard board = gameBoard(4, 4, 3);
         assertFalse(board.checkHorizWin(new BoardPosition(0, 2), 'O'));
     }
-    
+
+    @Test
+    //tests checkHorizWin with board that does not have 3 in a row yet
+    public void test_checkHorizWin_no_win_yet() {
+        char [][] boardArray;
+        boardArray = new char [4][4];
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        for(int i = 0; i < 2; i++) {
+            board.dropToken('O', i);
+        }
+        assertFalse(board.checkHorizWin(new BoardPosition(0, 3), 'O'));
+    }
+
+    @Test
+    //tests checkHorizWin with board that contains a vertical win
+    public void test_checkHorizWin_vert_win() {
+        char [][] boardArray;
+        boardArray = new char [4][4];
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        for(int i = 0; i < 3; i++) {
+            board.dropToken('O', 2);
+        }
+        assertFalse(board.checkHorizWin(new BoardPosition(0, 3), 'O'));
+    }
+
+    /*****TEST CHECKVERTWIN*****/
+    @Test
+    //test horizWin when there is horizontal win
+    public void test_vertWin_win() {
+        char [][] boardArray = new char [4][4];
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        for(int i = 0; i < 3; i++) {
+            board.dropToken('O', 2);
+        }
+        assertTrue(board.checkVertWin(new BoardPosition(0, 2), 'O'));
+    }
+
+    @Test
+    //test horizWin when there is no horizontal win
+    public void test_vertWin_no_win() {
+        char [][] boardArray = new char [4][4];
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        assertFalse(board.checkVertWin(new BoardPosition(0, 2), 'O'));
+    }
+
+    @Test
+    //tests checkHorizWin with board that does not have 3 in a row yet
+    public void test_checkVertWin_no_win_yet() {
+        char [][] boardArray;
+        boardArray = new char [4][4];
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        for(int i = 0; i < 2; i++) {
+            board.dropToken('O', 2);
+        }
+        assertFalse(board.checkVertWin(new BoardPosition(0, 2), 'O'));
+    }
+
+    @Test
+    //tests checkHorizWin with board that contains a vertical win
+    public void test_checkVertWin_horiz_win() {
+        char [][] boardArray;
+        boardArray = new char [4][4];
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        for(int i = 0; i < 3; i++) {
+            board.dropToken('O', i);
+        }
+        assertFalse(board.checkVertWin(new BoardPosition(0, 2), 'O'));
+    }
+
     /*****TEST WHATSATPOS*****/
     @Test
     public void test_whatsAtPos_empty(){
@@ -148,7 +246,7 @@ public class TestGameBoard {
         IGameBoard board = gameBoard(4, 4, 3);
 
         assertEquals(' ', board.whatsAtPos(new BoardPosition(0, 0)));
-       
+
     }
 
     @Test
@@ -160,13 +258,13 @@ public class TestGameBoard {
                 boardArray[i][j] = ' ';
             }
         }
-        
+
         IGameBoard board = gameBoard(4, 4, 3);
-        board.placeToken('X',0);
+        board.dropToken('X',0);
         assertEquals('X', board.whatsAtPos(new BoardPosition(0, 0)));
-       
+
     }
-     @Test
+    @Test
     public void test_whatsAtPos_noPlayer(){
         char[][] boardArray;
         boardArray = new char[4][4];
@@ -175,14 +273,14 @@ public class TestGameBoard {
                 boardArray[i][j] = ' ';
             }
         }
-        
+
         IGameBoard board = gameBoard(4, 4, 3);
-        board.placeToken('X',0);
+        board.dropToken('X',0);
         assertEquals(' ', board.whatsAtPos(new BoardPosition(0, 1)));
-       
+
     }
 
-     @Test
+    @Test
     public void test_whatsAtPos_playerB(){
         char[][] boardArray;
         boardArray = new char[4][4];
@@ -191,14 +289,14 @@ public class TestGameBoard {
                 boardArray[i][j] = ' ';
             }
         }
-        
+
         IGameBoard board = gameBoard(4, 4, 3);
-        board.placeToken('B',0);
+        board.dropToken('B',0);
         assertEquals('B', board.whatsAtPos(new BoardPosition(0, 0)));
-       
+
     }
 
-     @Test
+    @Test
     public void test_whatsAtPos_plyerO(){
         char[][] boardArray;
         boardArray = new char[4][4];
@@ -207,15 +305,15 @@ public class TestGameBoard {
                 boardArray[i][j] = ' ';
             }
         }
-        
+
         IGameBoard board = gameBoard(4, 4, 3);
-        board.placeToken('X',0);
-        board.placeToken('O),2);
-        assertEquals('O', board.whatsAtPos(new BoardPosition(0, 2)));
-       
+        board.dropToken('X',0);
+        board.dropToken('O',2);
+                assertEquals('O', board.whatsAtPos(new BoardPosition(0, 2)));
+
     }
-    
-    
+
+
     /*****TEST ISPLAYERATPOS*****/
     @Test
     //tests for a char in an empty board
@@ -227,9 +325,9 @@ public class TestGameBoard {
                 boardArray[i][j] = ' ';
             }
         }
-    
+
         IGameBoard board = gameBoard(4, 4, 3);
-    
+
         assertFalse(board.isPlayerAtPos(new BoardPosition(0, 0), 'X'));
     }
 
@@ -243,15 +341,15 @@ public class TestGameBoard {
                 boardArray[i][j] = ' ';
             }
         }
-    
+
         IGameBoard board = gameBoard(4, 4, 3);
-            
-        board.placeToken('X',0);
-    
+
+        board.dropToken('X',0);
+
         assertTrue(board.isPlayerAtPos(new BoardPosition(0, 0), 'X'));
     }
 
-     @Test
+    @Test
     //tests for a char that not X or O but is in the board at the position chosen
     public void test_isPlayerAtPos_playerM(){
         char[][] boardArray;
@@ -261,11 +359,11 @@ public class TestGameBoard {
                 boardArray[i][j] = ' ';
             }
         }
-    
+
         IGameBoard board = gameBoard(4, 4, 3);
-            
-        board.placeToken('M',0);
-    
+
+        board.dropToken('M',0);
+
         assertTrue(board.isPlayerAtPos(new BoardPosition(0, 0), 'M'));
     }
 
@@ -279,14 +377,14 @@ public class TestGameBoard {
                 boardArray[i][j] = ' ';
             }
         }
-    
+
         IGameBoard board = gameBoard(4, 4, 3);
-            
-        board.placeToken('X',0);
-    
+
+        board.dropToken('X',0);
+
         assertFalse(board.isPlayerAtPos(new BoardPosition(0, 1), 'X'));
     }
-     @Test
+    @Test
     //tests for a char that is in the board at the position chosen
     public void test_isPlayerAtPos_2Player(){
         char[][] boardArray;
@@ -296,12 +394,12 @@ public class TestGameBoard {
                 boardArray[i][j] = ' ';
             }
         }
-    
+
         IGameBoard board = gameBoard(4, 4, 3);
-            
-        board.placeToken('X',0);
-        board.placeToken('O',1);
-    
+
+        board.dropToken('X',0);
+        board.dropToken('O',1);
+
         assertTrue(board.isPlayerAtPos(new BoardPosition(0, 1), 'O'));
     }
     /*****TEST DROPTOKEN*****/
@@ -318,8 +416,8 @@ public class TestGameBoard {
         boardArray[0][0] = 'X';
 
         IGameBoard board = gameBoard(4,4,3);
-        board.placeToken('X',0);
-        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+        board.dropToken('X',0);
+        assertEquals(board.toString(), boardArray.toString());
     }
 
     @Test
@@ -336,9 +434,9 @@ public class TestGameBoard {
 
         IGameBoard board = gameBoard(4,4,3);
         board.dropToken('X',3);
-        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+        assertEquals(board.toString(), boardArray.toString());
     }
-    
+
     @Test
     public void test_dropToken_allX(){
         char[][] boardArray;
@@ -350,13 +448,13 @@ public class TestGameBoard {
         }
 
         IGameBoard board = gameBoard(4,4,3);
-         int rows = 0;
+        int rows = 0;
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++){
                 board.dropToken('X', i);
             }
         }
-        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+        assertEquals(board.toString(), boardArray.toString());
     }
     @Test
     public void test_dropToken_2Players(){
@@ -374,7 +472,7 @@ public class TestGameBoard {
         IGameBoard board = gameBoard(4,4,3);
         board.dropToken('X',0);
         board.dropToken('O',1);
-        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+        assertEquals(board.toString(), boardArray.toString());
     }
 
     @Test
@@ -397,10 +495,8 @@ public class TestGameBoard {
         board.dropToken('R',1);
         board.dropToken('T',2);
         board.dropToken('T',0);
-        assertEquals(board.toString(), boardArray.toString(boardArray, 4, 4));
+        assertEquals(board.toString(), boardArray.toString());
     }
 
 
 }
-
-
