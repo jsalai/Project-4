@@ -22,24 +22,30 @@ public class GameBoardMem extends AbsGameBoard {
     }
 
     /**
-     * Function to return number of rows on board (length)
-     * @return row number
+     * Returns the number of rows that is in our Game Board
+     * @pre minToWin <= return < maxRows
+     * @post Returns the number of rows in our Game Board
+     * @return number of rows in game board
      */
     public int getNumRows() {
         return numRows;
     }
 
     /**
-     * Function to return number of columns on board (width)
-     * @return column number
+     * Returns the number of columns that is in our Game Board
+     * @pre minToWin <= return < maxCols
+     * @post Returns the number of columns in our Game Board
+     * @return number of columns in game board
      */
     public int getNumColumns() {
         return numCols;
     }
 
     /**
-     * Function to return number of token to be placed in a row in order for game to result in a win
-     * @return number to win
+     * Returns the number of tokens in a row needed to win the game
+     * @pre minToWin <= return <= maxToWin
+     * @post Returns the tokens in a row needed to win the game
+     * @return number of tokens in a row needed to win the game
      */
     public int getNumToWin() {
         return numToWin;
@@ -53,15 +59,14 @@ public class GameBoardMem extends AbsGameBoard {
      * @post given character token will be placed in specified column
      */
     public void dropToken(char p, int c) {
-        if(mapBoard.containsKey(p) == false) {
+        if(!mapBoard.containsKey(p)) {
             mapBoard.put(p, new ArrayList<>());
-        }else {
-            for(int i = 0; i < getNumRows(); i++) {
-                BoardPosition board = new BoardPosition(i, c);
-                if(whatsAtPos(board) == ' ') {
-                    mapBoard.get(p).add(board);
-                    break;
-                }
+        }
+        for(int i = 0; i < getNumRows(); i++) {
+            BoardPosition board = new BoardPosition(i, c);
+            if (whatsAtPos(board) == ' ') {
+                mapBoard.get(p).add(board);
+                break;
             }
         }
     }
@@ -69,6 +74,7 @@ public class GameBoardMem extends AbsGameBoard {
     /**
      * Function to determine what is at the given position
      * @param pos is a BoardPosition object that gives the coordinates of a cell
+     * @pre minToWin <= pos.getRow() < maxRows; minToWin <= pos.getColumn < maxCols
      * @post will return token of a player, or ' '
      * @return the character token of a player at position, or ' ' if blank
      */
@@ -91,7 +97,7 @@ public class GameBoardMem extends AbsGameBoard {
      */
     @Override
     public boolean isPlayerAtPos(BoardPosition pos, char p) {
-        if(mapBoard.containsKey(p)) {
+        if(!mapBoard.containsKey(p)) {
             return false;
         }else {
             for(BoardPosition boardpos : mapBoard.get(p)) {

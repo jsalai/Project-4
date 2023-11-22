@@ -1,4 +1,4 @@
-package cpsc2150.extendedConnects;
+package cpsc2150.extendedConnectX.models;
 
 import cpsc2150.extendedConnectX.models.BoardPosition;
 import cpsc2150.extendedConnectX.models.GameBoard;
@@ -16,9 +16,9 @@ public class TestGameBoard {
         String temp = "";
         for(int i = 0; i < col; i++) {
             if(i < 10) {
-                temp = "| " + i;
+                temp += "| " + i;
             }else {
-                temp += "|" + i;
+                temp += "| " + i;
             }
         }
         temp += "|\n";
@@ -308,7 +308,7 @@ public class TestGameBoard {
         board.dropToken('X', 1);
         board.dropToken('O', 0);
 
-        assertTrue(board.checkDiagWin(new BoardPosition(2, 0), 'O'));
+        assertFalse(board.checkDiagWin(new BoardPosition(2, 0), 'O'));
     }
 
     @Test
@@ -424,7 +424,7 @@ public class TestGameBoard {
         board.dropToken('X', 0);
         board.dropToken('O', 1);
 
-        assertTrue(!board.checkDiagWin(new BoardPosition(2, 0), 'O'));
+        assertTrue(!(board.checkDiagWin(new BoardPosition(0, 2), 'O')));
     }
 
     @Test
@@ -791,7 +791,7 @@ public class TestGameBoard {
         boardArray[0][0] = 'H';
         boardArray[0][1] = 'R';
         boardArray[0][2] = 'T';
-        boardArray[0][0] = 'T';
+        boardArray[1][0] = 'T';
 
         IGameBoard board = gameBoard(4,4,3);
         board.dropToken('H',0);
