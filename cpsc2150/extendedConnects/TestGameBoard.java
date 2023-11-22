@@ -12,6 +12,27 @@ public class TestGameBoard {
         return new GameBoard(row, col, numToWin);
     }
 
+    private String boardToString(char [][] boardArray, int row, int col) {
+        String temp = "";
+        for(int i = 0; i < col; i++) {
+            if(i < 10) {
+                temp = "| " + i;
+            }else {
+                temp += "|" + i;
+            }
+        }
+        temp += "|\n";
+
+        for(int i = row - 1; i >= 0; i--) {
+            for(int j = 0; j < col; j++) {
+                temp += "|" + boardArray[i][j] + " ";
+            }
+            temp += "|\n";
+        }
+
+        return temp;
+    }
+
     /*****TEST CONSTRUCTOR*****/
     @Test
     //test constructor - build game board with minimum dimension
@@ -24,7 +45,7 @@ public class TestGameBoard {
             }
         }
         IGameBoard board = gameBoard(min, min, min);
-        assertEquals(board.toString(), boardArray.toString());
+        assertEquals(board.toString(), boardToString(boardArray, min, min));
         assertEquals(min, board.getNumToWin());
     }
 
@@ -39,7 +60,7 @@ public class TestGameBoard {
             }
         }
         IGameBoard board = gameBoard(max, max, max);
-        assertEquals(board.toString(), boardArray.toString());
+        assertEquals(board.toString(), boardToString(boardArray, max, max));
         assertEquals(max, board.getNumToWin());
     }
 
@@ -53,7 +74,7 @@ public class TestGameBoard {
             }
         }
         IGameBoard board = gameBoard(4, 5, 3);
-        assertEquals(board.toString(), boardArray.toString());
+        assertEquals(board.toString(), boardToString(boardArray, 4, 5));
     }
 
     /*****TEST CHECKIFFREE*****/
@@ -699,7 +720,7 @@ public class TestGameBoard {
 
         IGameBoard board = gameBoard(4,4,3);
         board.dropToken('X',0);
-        assertEquals(board.toString(), boardArray.toString());
+        assertEquals(board.toString(), boardToString(boardArray, 4, 4));
     }
 
     @Test
@@ -716,7 +737,7 @@ public class TestGameBoard {
 
         IGameBoard board = gameBoard(4,4,3);
         board.dropToken('X',3);
-        assertEquals(board.toString(), boardArray.toString());
+        assertEquals(board.toString(), boardToString(boardArray, 4, 4));
     }
 
     @Test
@@ -736,7 +757,7 @@ public class TestGameBoard {
                 board.dropToken('X', i);
             }
         }
-        assertEquals(board.toString(), boardArray.toString());
+        assertEquals(board.toString(), boardToString(boardArray, 4, 4));
     }
     @Test
     public void test_dropToken_2Players(){
@@ -754,7 +775,7 @@ public class TestGameBoard {
         IGameBoard board = gameBoard(4,4,3);
         board.dropToken('X',0);
         board.dropToken('O',1);
-        assertEquals(board.toString(), boardArray.toString());
+        assertEquals(board.toString(), boardToString(boardArray, 4, 4));
     }
 
     @Test
@@ -777,6 +798,6 @@ public class TestGameBoard {
         board.dropToken('R',1);
         board.dropToken('T',2);
         board.dropToken('T',0);
-        assertEquals(board.toString(), boardArray.toString());
+        assertEquals(board.toString(), boardToString(boardArray, 4, 4));
     }
 }
