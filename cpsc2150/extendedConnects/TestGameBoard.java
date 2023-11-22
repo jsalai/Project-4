@@ -12,8 +12,6 @@ public class TestGameBoard {
         return new GameBoard(row, col, numToWin);
     }
 
-    //private String boardToString
-
     /*****TEST CONSTRUCTOR*****/
     @Test
     //test constructor - build game board with minimum dimension
@@ -230,6 +228,290 @@ public class TestGameBoard {
             board.dropToken('O', i);
         }
         assertFalse(board.checkVertWin(new BoardPosition(0, 2), 'O'));
+    }
+
+    /*****TEST CHECKDIAGWIN*****/
+    @Test
+    //tests checkDiagWin with no win
+    public void test_checkDiagWin_no_win() {
+        char [][] boardArray = new char [4][4];
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        assertFalse(board.checkDiagWin(new BoardPosition(0, 0), 'O'));
+    }
+
+    @Test
+    //tests checkDiagWin with left diagonal no win
+    public void test_checkDiagWin_left_no_win() {
+        char [][] boardArray = new char [3][3];
+        for(int i = 0; i < 3; i++) {
+            for(int j = 0; j < 3; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        //dropToken
+        boardArray[0][0] = 'O';
+        boardArray[0][1] = 'X';
+        boardArray[0][2] = 'O';
+
+        IGameBoard board = gameBoard(3, 3, 3);
+        board.dropToken('O', 0);
+        board.dropToken('X', 1);
+        board.dropToken('O', 2);
+
+        assertFalse(board.checkDiagWin(new BoardPosition(1, 2), 'O'));
+    }
+
+    @Test
+    //tests checkDiagWin with right diagonal no win
+    public void test_checkDiagWin_right_no_win() {
+        char [][] boardArray = new char [3][3];
+        for(int i = 0; i < 3; i++) {
+            for(int j = 0; j < 3; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        //gameplay
+        boardArray[0][2] = 'O';
+        boardArray[0][1] = 'X';
+        boardArray[0][0] = 'O';
+
+        IGameBoard board = gameBoard(3, 3, 3);
+        board.dropToken('O', 2);
+        board.dropToken('X', 1);
+        board.dropToken('O', 0);
+
+        assertTrue(board.checkDiagWin(new BoardPosition(2, 0), 'O'));
+    }
+
+    @Test
+    //tests checkDiagWin with left diagonal win
+    public void test_checkDiagWin_left_win() {
+        char [][] boardArray = new char [3][3];
+        for(int i = 0; i < 3; i++) {
+            for(int j = 0; j < 3; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        //gameplay
+        boardArray[0][0] = 'O';
+        boardArray[0][1] = 'X';
+        boardArray[1][1] = 'O';
+        boardArray[2][1] = 'X';
+        boardArray[0][2] = 'O';
+        boardArray[1][2] = 'X';
+        boardArray[2][2] = 'O';
+
+        IGameBoard board = gameBoard(3, 3, 3);
+        board.dropToken('O', 0);
+        board.dropToken('X', 1);
+        board.dropToken('O', 1);
+        board.dropToken('X', 1);
+        board.dropToken('O', 2);
+        board.dropToken('X', 2);
+        board.dropToken('O', 2);
+
+        assertTrue(board.checkDiagWin(new BoardPosition(2, 2), 'O'));
+    }
+
+    @Test
+    //tests checkDiagWin with right diagonal win
+    public void test_checkDiagWin_right_win() {
+        char [][] boardArray = new char [3][3];
+        for(int i = 0; i < 3; i++) {
+            for(int j = 0; j < 3; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        //gameplay
+        boardArray[0][2] = 'O';
+        boardArray[0][1] = 'X';
+        boardArray[0][0] = 'O';
+        boardArray[1][0] = 'X';
+        boardArray[1][1] = 'O';
+        boardArray[2][1] = 'X';
+        boardArray[2][0] = 'O';
+
+        IGameBoard board = gameBoard(3, 3, 3);
+        board.dropToken('O', 2);
+        board.dropToken('X', 1);
+        board.dropToken('O', 0);
+        board.dropToken('X', 0);
+        board.dropToken('O', 1);
+        board.dropToken('X', 1);
+        board.dropToken('O', 0);
+
+        assertTrue(board.checkDiagWin(new BoardPosition(2, 0), 'O'));
+    }
+
+    @Test
+    //tests checkDiagWin with almost left diagonal win
+    public void test_checkDiagWin_left_almost_win() {
+        char [][] boardArray = new char [3][3];
+        for(int i = 0; i < 3; i++) {
+            for(int j = 0; j < 3; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        //gameplay
+        boardArray[0][0] = 'O';
+        boardArray[0][1] = 'X';
+        boardArray[1][1] = 'O';
+        boardArray[1][2] = 'X';
+        boardArray[0][2] = 'O';
+
+        IGameBoard board = gameBoard(3, 3, 3);
+        board.dropToken('O', 0);
+        board.dropToken('X', 1);
+        board.dropToken('O', 1);
+        board.dropToken('X', 2);
+        board.dropToken('O', 2);
+
+        assertTrue(board.checkDiagWin(new BoardPosition(2, 2), 'O'));
+    }
+
+    @Test
+    //tests checkDiagWin with almost right diagonal win
+    public void test_checkDiagWin_right_almost_win() {
+        char [][] boardArray = new char [3][3];
+        for(int i = 0; i < 3; i++) {
+            for(int j = 0; j < 3; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        //gameplay
+        boardArray[0][2] = 'O';
+        boardArray[0][1] = 'X';
+        boardArray[0][0] = 'O';
+        boardArray[1][0] = 'X';
+        boardArray[1][1] = 'O';
+
+        IGameBoard board = gameBoard(3, 3, 3);
+        board.dropToken('O', 2);
+        board.dropToken('X', 1);
+        board.dropToken('O', 0);
+        board.dropToken('X', 0);
+        board.dropToken('O', 1);
+
+        assertTrue(!board.checkDiagWin(new BoardPosition(2, 0), 'O'));
+    }
+
+    @Test
+    //tests checkDiagWin right diagonal more than 3 in a row
+    public void test_checkDiagWin_right_extra_win() {
+        char [][] boardArray = new char [4][4];
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+
+        //gameplay
+        boardArray[0][3] = 'O';
+        boardArray[0][2] = 'X';
+        boardArray[1][2] = 'O';
+        boardArray[0][1] = 'X';
+        boardArray[0][0] = 'O';
+        boardArray[1][1] = 'X';
+        boardArray[2][1] = 'O';
+        boardArray[1][0] = 'X';
+        boardArray[2][0] = 'O';
+        boardArray[3][1] = 'X';
+        boardArray[3][0] = 'O';
+
+        IGameBoard board = gameBoard(4, 4, 3);
+        board.dropToken('O', 3);
+        board.dropToken('X', 2);
+        board.dropToken('O', 2);
+        board.dropToken('X', 1);
+        board.dropToken('O', 0);
+        board.dropToken('X', 1);
+        board.dropToken('O', 1);
+        board.dropToken('X', 0);
+        board.dropToken('O', 0);
+        board.dropToken('X', 1);
+        board.dropToken('O', 0);
+
+        assertFalse(board.checkDiagWin(new BoardPosition(3, 3), 'O'));
+    }
+
+    /*****TEST CHECKTIE*****/
+    @Test
+    //tests checkTie with an empty board
+    public void test_checkTie_empty() {
+        char[][] boardArray = new char[4][4];
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        assertFalse(board.checkTie());
+    }
+
+    @Test
+    //tests checkTie with a full board
+    public void test_checkTie_full() {
+        char[][] boardArray = new char[4][4];
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                boardArray[i][j] = 'O';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                board.dropToken('O', i);
+            }
+        }
+        assertTrue(board.checkTie());
+    }
+
+    @Test
+    //tests checkTie with a board that has tokens, but is not full
+    public void test_checkTie_no_tie() {
+        char[][] boardArray = new char[4][4];
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                boardArray[i][j] = 'O';
+                if(j == 3) {
+                    boardArray[i][j] = ' ';
+                }
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 3; j++) {
+                board.dropToken('O', i);
+            }
+        }
+        assertFalse(board.checkTie());
+    }
+
+    @Test
+    //tests checkTie with a board that contains a horizontal win
+    public void test_checkTie_horiz_win() {
+        char [][] boardArray = new char [4][4];
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                boardArray[i][j] = ' ';
+            }
+        }
+        IGameBoard board = gameBoard(4, 4, 3);
+        for(int i = 0; i < 3; i++) {
+            board.dropToken('O', i);
+        }
+        assertFalse(board.checkTie());
     }
 
     /*****TEST WHATSATPOS*****/
@@ -497,6 +779,4 @@ public class TestGameBoard {
         board.dropToken('T',0);
         assertEquals(board.toString(), boardArray.toString());
     }
-
-
 }
