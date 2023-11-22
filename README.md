@@ -13,3 +13,6 @@ wrote the test cases for:
 (whatsAtPos, isPlayerAtPos, and dropToken)
 
 Janani Salai (jsalai) - 
+Wrote the test cases for the constructor, checkIfFree, checkHorizWin, checkVertWin, checkDiagWin, and checkTie (and updated the project report for these methods).
+Wrote the boardToString method used by the test cases in testGameBoard and testGameBoardMem.
+Updated the makefile to include test, testGB, and testGBmem functionality.
