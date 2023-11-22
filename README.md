@@ -2,7 +2,9 @@
 
 Contribution Statements:
 
-Dev Shah (devrshah) -
+Dev Shah (devrshah) - Corrected ALL mistakes from project 3 and helped in writing test cases. 
+Debugged all of the test cases in TestGameBoard and TestGameBoardMem. Helped with makefile and also updated the test diagrams.
+Made sure  all the cases were working in both test files and also helped Janani in writing the boardTostring method.
 
 Janki Patel (janki7143) - 
 wrote up all the test cases in the project report for:
